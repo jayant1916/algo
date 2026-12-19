@@ -1,27 +1,27 @@
 struct Trie {
     static constexpr int letters = 26;
-    struct Node {
-        vector<int> next_node;
+    struct node {
+        vector<int> nxt;
         int is_a_leaf = 0;
-        Node() {
-            next_node.assign(letters, -1);
+        node() {
+            nxt.assign(letters, -1);
         }
     };
 
-    vector<Node> trie_tree;
+    vector<node> t;
     Trie() {
-        trie_tree.emplace_back();
+        t.emplace_back();
     }
     void add_string(string& a) {
-        int root_here = 0;
+        int root = 0;
         for (char c : a) {
             int index = c - 'a';
-            if (trie_tree[root_here].next_node[index] == -1) {
-                trie_tree[root_here].next_node[index] = (int)trie_tree.size();
-                trie_tree.emplace_back();
+            if (t[root].nxt[index] == -1) {
+                t[root].nxt[index] = (int)t.size();
+                t.emplace_back();
             }
-            root_here = trie_tree[root_here].next_node[index];
+            root = t[root].nxt[index];
         }
-        trie_tree[root_here].is_a_leaf++;
+        t[root].is_a_leaf++;
     }
 };

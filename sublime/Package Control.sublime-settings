@@ -1,10 +1,11 @@
 {
-	"bootstrapped": true,
-	"in_process_packages":
-	[
-	],
 	"installed_packages":
 	[
+		"CppFastOlympicCoding",
 		"Package Control",
+		"Theme - Brogrammer",
+	],
+	"in_process_packages":
+	[
 	],
 }

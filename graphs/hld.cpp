@@ -1,4 +1,4 @@
-const int N = 200000;
+const int N = 200020;
 int a[N];
 int seg[2 * N];
 int SZ;
@@ -80,22 +80,3 @@ int query_hld(int a, int b, int n) {
     res = max(res, last_heavy_path_max);
     return res;
 }
-
-/* how to use 
-    init(adj);
-    for (int i = 0; i < n; i++) a[pos[i]] = val[i];
-
-    build(n);
-
-    while (q--) {
-        int t; cin >> t;
-        if (t == 1) {
-            int s, x; cin >> s >> x, --s;
-            update(pos[s], x);
-        } else {
-            int a, b; cin >> a >> b;
-            --a, --b;
-            cout << query_hld(a, b, n) << endl;
-        }
-    }
-*/

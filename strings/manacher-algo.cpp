@@ -1,36 +1,17 @@
-struct manacher {
-    vector<int> p;
-    manacher(string s) {
-        build(s);
+array<vector<int>, 2> manacher(const string& s) {
+    /* 
+    p[0][i] => half length of longest even palindrome around pos i
+    p[1][i] => half length (rounded down) of longest odd palindrome around pos i
+    */
+    int n = sz(s);
+    array<vector<int>,2> p = {vector<int>(n+1), vector<int>(n)};
+    for (int z = 0; z < 2; z++) for (int i=0,l=0,r=0; i < n; i++) {
+        int t = r-i+!z;
+        if (i<r) p[z][i] = min(t, p[z][l+t]);
+        int L = i-p[z][i], R = i+p[z][i]-!z;
+        while (L>=1 && R+1<n && s[L-1] == s[R+1])
+            p[z][i]++, L--, R++;
+        if (R>r) l=L, r=R;
     }
-    void run_manacher(string s) {
-        int n = s.length();
-        p.assign(n, 1);
-        int l = 1, r = 1;
-        for (int i = 1; i < n; i++) {
-            p[i] = max(0ll, min(r - i, p[l + r - i]));
-            while (i + p[i] < n && i - p[i] >= 0 && s[i + p[i]] == s[i - p[i]]) {
-                p[i]++;
-            }
-            if (i + p[i] > r) {
-                l = i - p[i];
-                r = i + p[i];
-            }
-        }
-    }
-    void build(string s) {
-        string t = "";
-        for (auto v : s) {
-            t += string("#") + v;
-        }
-        run_manacher(t + "#");
-    }
-    int getLongest(int cen, bool odd) {
-        int pos = 2 * cen + 1 + (!odd);
-        return p[pos] - 1;
-    }
-    bool checkPalin(int l, int r) {
-        if ((r - l + 1) >= getLongest((r + l) / 2, (r - l + 1) % 2)) return true;
-        else return false;
-    }
-};
+    return p;
+}

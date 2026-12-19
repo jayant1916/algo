@@ -1,7 +1,15 @@
 {
-	"theme": "auto",
+	"theme": "Adaptive.sublime-theme",
 	"ignored_packages":
 	[
 		"Vintage",
 	],
+	"index_files": true,
+	"font_size": 11,
+	"color_scheme": "Mariana.sublime-color-scheme",
+	"tab_size": 4,
+  	"translate_tabs_to_spaces": true,
+  	"detect_indentation": true,
+  	// "smart_indent": true,
+  	// "auto_indent": true,
 }

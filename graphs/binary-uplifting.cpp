@@ -1,48 +1,32 @@
-#include <bits/stdc++.h>
-using namespace std;
-
-typedef long long ll;
-#ifdef LOCAL
-// freopen("input.txt", "r", stdin), freopen("output.txt", "w", stdout),
-// freopen("error.txt", "w", stderr);
-#include "debug.h"
-#else
-#define debug(...)
-#endif
-
-// CSES: planet queries (i)
-
-/** binary uplifting
- * O(nlogn)
- */
-const int mxeN = 2e5 + 5;
-ll par[30][mxeN]; // 30 -> ceil(log2(1e9)) // par[i][u] is the 2^i th parent of u
-
-void solve() {
-	ll n, q;
-	cin >> n >> q;
-	for (int i = 0; i < n; i++) {
-		cin >> par[0][i], --par[0][i];
+const int B = 20;
+const int root = 0; // change root as required 
+vector up(n, vector<int>(20, root));
+vector<int> d(n);
+function<void(int, int)> dfs = [&](int u, int p) {
+	for (auto& v : adj[u]) {
+		if (v != p) {
+			up[v][0] = u;
+			d[v] = d[u] + 1;
+			for (int i = 1; i < B; i++) {
+				up[v][i] = up[up[v][i - 1]][i - 1];
+			}
+			dfs(v, u);
+		}
 	}
-	for (int j = 1; j < 30; j++)
-		for (int i = 0; i < n; i++)
-			par[j][i] = par[j - 1][par[j - 1][i]];
-	while (q--) {
-		ll x, k;
-		cin >> x >> k, --x;
-		for (int i = 0; i < 30; i++)
-			if (k & (1 << i))
-				x = par[i][x];
-		cout << x + 1 << endl;
-	}
-}
+};
 
-int main() {
-	ios_base::sync_with_stdio(false), cin.tie(nullptr);
-	ll TESTS = 1;
-	// cin >> TESTS;
-	while (TESTS--) {
-		solve();
+function<int(int, int)> lca = [&](int u, int v) {
+	if (d[u] < d[v]) swap(u, v);
+	int k = d[u] - d[v];
+	for (int i = B - 1; i >= 0; i--) {
+		if (k >> i & 1) u = up[u][i];
 	}
-	return 0;
-}
+	if (u == v) return u;
+	for (int i = B - 1; i >= 0; i--) {
+		if (up[u][i] != up[v][i]) {
+			u = up[u][i];
+			v = up[v][i];
+		}
+	}
+	return up[u][0];
+};

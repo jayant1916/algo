@@ -1,0 +1,13 @@
+<snippet>
+	<content><![CDATA[
+#include <bits/extc++.h>
+using namespace __gnu_pbds;
+
+template<class T>
+using oset = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+]]></content>
+	<!-- Optional: Set a tabTrigger to define how to trigger the snippet -->
+	<tabTrigger>ordered-set</tabTrigger>
+	<!-- Optional: Set a scope to limit where the snippet will trigger -->
+	<scope>source.c++</scope>
+</snippet>

@@ -1,33 +1,25 @@
 <snippet>
 	<content><![CDATA[
-template <typename T> class SparseTable {
-private:
-    int n, log2dist;
-    vector<vector<T>> st;
-
-public:
-    SparseTable(const vector<T>& v) {
-        n = (int)v.size();
-        log2dist = 1 + (int)log2(n);
-        st.resize(log2dist);
-        st[0] = v;
-        for (int i = 1; i < log2dist; i++) {
-            st[i].resize(n - (1 << i) + 1);
-            for (int j = 0; j + (1 << i) <= n; j++) {
-                st[i][j] = min(st[i - 1][j], st[i - 1][j + (1 << (i - 1))]);
-            }
+template<class T, class F>
+struct RMQ {
+    vector<vector<T>> jmp;
+    F op;
+    RMQ(const vector<T>& V, F f) : jmp(1, V), op(f) {
+        for (int pw = 1, k = 1; pw * 2 <= (int)V.size(); pw *= 2, ++k) {
+            jmp.emplace_back((int)V.size() - pw * 2 + 1);
+            for (int j = 0; j < (int)jmp[k].size(); j++)
+                jmp[k][j] = op(jmp[k - 1][j], jmp[k - 1][j + pw]);
         }
     }
-
-    /** @return minimum on the range [l, r] */
-    T query(int l, int r) {
-        int i = (int)log2(r - l + 1);
-        return min(st[i][l], st[i][r - (1 << i) + 1]);
+    T query(int a, int b) {
+        assert(a <= b); // or return inf 
+        int dep = 31 - __builtin_clz(b - a + 1);
+        return op(jmp[dep][a], jmp[dep][b - (1 << dep) + 1]);
     }
 };
 ]]></content>
 	<!-- Optional: Set a tabTrigger to define how to trigger the snippet -->
-	<tabTrigger>sparsetable</tabTrigger>
+	<tabTrigger>sparse-table</tabTrigger>
 	<!-- Optional: Set a scope to limit where the snippet will trigger -->
 	<scope>source.c++</scope>
 </snippet>
